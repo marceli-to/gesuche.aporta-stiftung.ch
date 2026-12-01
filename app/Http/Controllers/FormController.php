@@ -30,6 +30,10 @@ class FormController extends BaseController
 
   public function index($key = NULL)
   {
+    if (!config('client.form_open'))
+    {
+      return redirect()->route('home');
+    }
     return view($this->viewPath . 'form');
   }
 

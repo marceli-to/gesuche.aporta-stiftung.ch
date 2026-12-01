@@ -10,7 +10,8 @@ class ApplicationCreateRequest extends FieldErrorRequest
    */
   public function authorize()
   {
-    return true;
+    // New applications are refused while the form is closed (APORTA_FORM_OPEN)
+    return config('client.form_open');
   }
 
   /**

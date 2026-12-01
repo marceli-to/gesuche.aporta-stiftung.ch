@@ -274,6 +274,18 @@ class EditLinkTest extends TestCase
         $this->getJson('/form/edit/' . $token)->assertOk();
     }
 
+    public function test_edit_links_keep_working_while_the_form_is_closed(): void
+    {
+        config(['client.form_open' => false]);
+        $application = $this->application();
+        $token = $this->issue($application);
+
+        $this->get('/formular/bearbeiten/' . $token)->assertOk();
+        $this->getJson('/form/edit/' . $token)->assertOk();
+        $this->putJson('/form/edit/' . $token, $this->payload($token, ['project_title' => 'Neuer Titel']))->assertOk();
+        $this->assertSame('Neuer Titel', $application->fresh()->project_title);
+    }
+
     // Loading
 
     public function test_show_returns_only_applicant_fields_and_form_files(): void

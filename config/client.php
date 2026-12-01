@@ -40,6 +40,18 @@ return [
 
   /*
   |--------------------------------------------------------------------------
+  | Public application form open for new applications
+  |--------------------------------------------------------------------------
+  |
+  | Set APORTA_FORM_OPEN=false in .env to close the form: /formular shows the
+  | homepage and new submissions are refused. Edit links keep working.
+  |
+  */
+
+  'form_open' => (bool) env('APORTA_FORM_OPEN', true),
+
+  /*
+  |--------------------------------------------------------------------------
   | Edit link for submitted applications
   |--------------------------------------------------------------------------
   |
